@@ -25,19 +25,19 @@
 
       <a href="/projector" target="_blank" rel="noopener"
         class="flex h-9 items-center gap-1 rounded-md border border-line px-3 text-sm font-medium text-brand hover:border-brand">
-        <mat-icon class="!h-5 !w-5 !text-xl" aria-hidden="true">open_in_new</mat-icon> Open projector
+        <mat-icon class="h-5! w-5! text-xl!" aria-hidden="true">open_in_new</mat-icon> Open projector
       </a>
     </div>
   </header>
 
   <main class="grid min-h-0 flex-1 grid-cols-1 gap-4 p-4 md:grid-cols-[minmax(240px,300px)_minmax(0,1fr)] xl:grid-cols-[minmax(240px,300px)_minmax(0,1fr)_minmax(320px,380px)]">
-    <div class="min-h-0 overflow-y-auto rounded-xl bg-white p-4 shadow-sm">
+    <div class="min-h-0 overflow-y-auto rounded-xl bg-white p-4 shadow-xs">
       <app-service-order-panel />
     </div>
-    <div class="min-h-0 overflow-y-auto rounded-xl bg-white p-4 shadow-sm">
+    <div class="min-h-0 overflow-y-auto rounded-xl bg-white p-4 shadow-xs">
       <app-live-panel />
     </div>
-    <div class="min-h-0 overflow-y-auto rounded-xl bg-white p-4 shadow-sm md:col-span-2 xl:col-span-1">
+    <div class="min-h-0 overflow-y-auto rounded-xl bg-white p-4 shadow-xs md:col-span-2 xl:col-span-1">
       <app-library-panel />
     </div>
   </main>

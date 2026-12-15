@@ -17,7 +17,7 @@ import { loadSongs, selectAllSongList, selectSongStatus } from '../../../compone
     <div class="relative">
       <mat-icon class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true">search</mat-icon>
       <input id="song-search" type="search" autocomplete="off" placeholder="Search title, code or lyrics"
-        class="h-11 w-full rounded-lg border border-line bg-white pl-10 pr-3 text-base outline-none focus:border-brand"
+        class="h-11 w-full rounded-lg border border-line bg-white pl-10 pr-3 text-base outline-hidden focus:border-brand"
         [value]="query()" (input)="query.set($any($event.target).value)" />
     </div>
 

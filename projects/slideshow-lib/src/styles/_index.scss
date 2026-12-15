@@ -1,8 +1,4 @@
-@import './custom-theme.scss';
-@import './custom-style.scss';
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-@import './override.scss';
+// Angular Material theme and shared Sass. Tailwind lives in tailwind.css (plain CSS, loaded right after this
+// file via angular.json) because Tailwind v4 does not run inside Sass; override.scss is loaded after it.
+@use './custom-theme';
+@use './custom-style';

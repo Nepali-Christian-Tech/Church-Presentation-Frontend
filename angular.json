@@ -120,6 +120,8 @@
               "node_modules/@fontsource/mukta/700.css",
               "node_modules/material-icons/iconfont/filled.css",
               "projects/slideshow-lib/src/styles/_index.scss",
+              "projects/slideshow-lib/src/styles/tailwind.css",
+              "projects/slideshow-lib/src/styles/override.scss",
               "projects/slideshow/src/styles.scss"
             ],
             "scripts": []
