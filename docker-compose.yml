@@ -1,0 +1,25 @@
+# Runs the app (nginx, port 8080) and the slide socket server (port 3000).
+# Open http://<this-machine-ip>:8080/control on the operator laptop and
+# http://<this-machine-ip>:8080/projector on the projector machine.
+services:
+  app:
+    build: .
+    image: church-presentation-app
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  websocket:
+    build: ./websocket
+    image: church-presentation-websocket
+    ports:
+      - "3000:3000"
+    environment:
+      SERVER_HOST: 0.0.0.0
+      PORT: 3000
+      # Clients reach the container through Docker's NAT, so they appear to come from the
+      # bridge gateway. List your LAN explicitly, e.g. 192.168.1.0/24, plus the Docker range.
+      ALLOWED_CIDRS: ${ALLOWED_CIDRS:-10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,127.0.0.0/8,::1/128}
+      CLIENT_ORIGINS: ${CLIENT_ORIGINS:-}
+      ROOM_PIN: ${ROOM_PIN:-}
+    restart: unless-stopped
