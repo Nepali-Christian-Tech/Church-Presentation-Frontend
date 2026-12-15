@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, Renderer2, ViewChild } from '@angular/core';
 import { MatDrawer } from '@angular/material/sidenav';
-import { MaterialModule } from '../../../../../slideshow-lib/src/public-api';
+import { MaterialModule } from '@slideshow/lib';
 import { ControlSlideShowComponent } from './control-slide-show/control-slide-show.component';
 import { SidebarComponent } from './sidebar/sidebar.component';
 

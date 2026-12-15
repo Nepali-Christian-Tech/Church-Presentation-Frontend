@@ -4,8 +4,8 @@ import { NavigationEnd, Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { Observable, Subject } from 'rxjs';
 import { filter, takeUntil } from 'rxjs/operators';
-import { KeyCode } from '../../../../../../slideshow-lib/src/lib/models/key-code.enum';
-import { MaterialModule } from '../../../../../../slideshow-lib/src/public-api';
+import { KeyCode } from '@slideshow/lib';
+import { MaterialModule } from '@slideshow/lib';
 import { WebSocketEvents } from '../../../constants';
 import { selectCurrentBook } from '../../store/bible';
 import { selectCurrentSong } from '../../store/song';
@@ -32,7 +32,7 @@ export class ControlSlideShowComponent {
 
   bibleChapterWithVerse: Bible[] = [];
   selectedBibleChapter: number | null = null;
-  boookId: number | null = null;
+  bookId: number | null = null;
 
   currentSlideIndex: number = 0;
   currentSongLyrics: string[] = [];
@@ -76,13 +76,13 @@ export class ControlSlideShowComponent {
   }
 
   isBibleChapterActive(bookId: number, chapter: number): boolean {
-    return this.boookId === bookId && this.selectedBibleChapter === chapter;
+    return this.bookId === bookId && this.selectedBibleChapter === chapter;
   }
 
   getBibleChapter(selectedBibleBook: BibleInfo, chapter: number): void {
     this.selectedBibleChapter = chapter;
-    this.boookId = selectedBibleBook.bookId;
-    this.songBibleService.getBibleChapter(this.boookId, chapter).pipe(
+    this.bookId = selectedBibleBook.bookId;
+    this.songBibleService.getBibleChapter(this.bookId, chapter).pipe(
       takeUntil(this.destroy$)
     ).subscribe((data) => {
       this.bibleChapterWithVerse = data ? data : [];

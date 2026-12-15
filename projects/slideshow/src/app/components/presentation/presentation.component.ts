@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { MaterialModule } from '../../../../../slideshow-lib/src/public-api';
+import { MaterialModule } from '@slideshow/lib';
 
 import { CommonModule } from '@angular/common';
 import Reveal from 'reveal.js';

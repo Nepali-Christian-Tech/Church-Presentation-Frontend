@@ -1,7 +1,7 @@
 import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { catchError, retry, throwError } from 'rxjs';
-import { HttpStatusCode } from '../../../../slideshow-lib/src/public-api';
+import { HttpStatusCode } from '@slideshow/lib';
 import { NotificationService } from '../services';
 
 

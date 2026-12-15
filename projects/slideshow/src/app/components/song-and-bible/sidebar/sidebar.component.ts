@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { Store } from '@ngrx/store';
-import { MaterialModule, SearchComponent } from '../../../../../../slideshow-lib/src/public-api';
+import { MaterialModule, SearchComponent } from '@slideshow/lib';
 import * as DataActions from '../../store/search';
 
 @Component({

@@ -3,7 +3,7 @@ import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { Subject, takeUntil } from 'rxjs';
-import { SpinnerComponent } from '../../../slideshow-lib/src/public-api';
+import { SpinnerComponent } from '@slideshow/lib';
 import * as DataSelectors from '../app/components/store/loader';
 import { NotificationComponent } from './components';
 import { NotificationService } from './services';

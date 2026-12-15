@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { combineLatest, filter, map, take } from 'rxjs';
-import { MaterialModule } from '../../../../../../slideshow-lib/src/public-api';
+import { MaterialModule } from '@slideshow/lib';
 import * as SongDataSelectors from '../../store/search';
 import * as DataActions from '../../store/song';
 import * as DataSelectors from '../../store/song';

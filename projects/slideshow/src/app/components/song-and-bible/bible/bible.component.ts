@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { filter, take } from 'rxjs';
-import { MaterialModule } from '../../../../../../slideshow-lib/src/public-api';
+import { MaterialModule } from '@slideshow/lib';
 import * as DataActions from '../../store/bible';
 import * as DataSelectors from '../../store/bible';
 import { BibleState } from '../../store/bible/reducers/bible.reducer';
