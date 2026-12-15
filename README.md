@@ -4,6 +4,20 @@ Shows Nepali hymns (bhajan) and Bible passages on a projector during a church
 service. An operator builds the **service order** on a laptop or tablet and moves
 through the slides. Every connected **projector** screen follows along live.
 
+## Screenshots
+
+**Control screen** (`/control`): the service order on the left, the slide on
+screen now in the middle, and the song and Bible library on the right.
+
+![Control screen with a three-item service order, a hymn slide live, and the Bible picker open at John 3](docs/screenshots/control.png)
+
+**Projector** (`/projector`): a hymn slide with romanized lines, and a Bible
+verse with its reference in Nepali and English.
+
+| Hymn | Bible verse |
+|---|---|
+| ![Projector showing a hymn stanza in Nepali with romanized lines below](docs/screenshots/projector-song.png) | ![Projector showing John 3:16 in Nepali with its reference](docs/screenshots/projector-verse.png) |
+
 ## Architecture
 
 ```
