@@ -2,7 +2,7 @@ import dotenv from 'dotenv';
 import { createSlideServer } from './app.js';
 import { loadConfig } from './utils/index.js';
 
-dotenv.config();
+dotenv.config({ quiet: true });
 
 const config = loadConfig();
 const { server, allowedCidrs } = createSlideServer(config);
