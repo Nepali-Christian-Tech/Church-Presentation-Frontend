@@ -33,7 +33,7 @@ verse with its reference in Nepali and English.
  └──────────────────────┘                                └──────────────────────┘
 ```
 
-- **App** (`projects/slideshow`): Angular 18, Material, Tailwind. Two screens:
+- **App** (`projects/slideshow`): Angular 22, Material, Tailwind 4. Two screens:
   - `/control`: the operator screen with service order, live preview and controls, and the
     song/Bible library. `/` and the old `/bible-bhajan/*` routes redirect here.
   - `/projector`: a black full-screen stage that shows the live slide. The old
@@ -61,7 +61,7 @@ verse with its reference in Nepali and English.
 
 ## Run locally
 
-Requirements: Node 20+ (22 recommended).
+Requirements: Node 22.22.3+, 24.15+ or 26+ (Angular 22 minimum; 26 LTS recommended). The socket server alone still runs on Node 20+.
 
 ```bash
 # 1. App (http://localhost:4200)
