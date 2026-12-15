@@ -1,0 +1,97 @@
+<div class="flex flex-col gap-3">
+  <div class="grid grid-cols-2 gap-1 rounded-lg bg-paper p-1" role="group" aria-label="Testament">
+    <button type="button" class="h-11 rounded-md text-sm font-medium"
+      [class]="testament() === 'old' ? 'bg-white text-brand shadow-sm' : 'text-gray-700'"
+      [attr.aria-pressed]="testament() === 'old'" (click)="setTestament('old')">पुरानो करार · Old</button>
+    <button type="button" class="h-11 rounded-md text-sm font-medium"
+      [class]="testament() === 'new' ? 'bg-white text-brand shadow-sm' : 'text-gray-700'"
+      [attr.aria-pressed]="testament() === 'new'" (click)="setTestament('new')">नयाँ करार · New</button>
+  </div>
+
+  @if (status() === 'error') {
+    <div class="rounded-lg bg-red-50 p-3 text-sm text-red-800" role="alert">
+      Couldn't load the list of books.
+      <button type="button" class="ml-2 font-semibold underline" (click)="reload()">Try again</button>
+    </div>
+  } @else if (status() === 'loading') {
+    <p class="text-sm text-gray-600" role="status">Loading books…</p>
+  }
+
+  @if (book(); as current) {
+    <nav class="flex flex-wrap items-center gap-1 text-sm" aria-label="Bible location">
+      <button type="button" class="flex h-9 items-center gap-1 rounded-md px-2 text-brand hover:bg-brand-light" (click)="backToBooks()">
+        <mat-icon class="!h-5 !w-5 !text-xl" aria-hidden="true">arrow_back</mat-icon> Books
+      </button>
+      <span aria-hidden="true" class="text-gray-400">/</span>
+      @if (chapter() !== null) {
+        <button type="button" class="h-9 rounded-md px-2 text-brand hover:bg-brand-light" (click)="closeChapter()">{{ current.bookNepali }}</button>
+        <span aria-hidden="true" class="text-gray-400">/</span>
+        <span class="px-2 font-semibold" aria-current="page">{{ chapterLabel() }}</span>
+      } @else {
+        <span class="px-2 font-semibold" aria-current="page">{{ current.bookNepali }} · {{ current.bookEnglish }}</span>
+      }
+    </nav>
+
+    @if (chapter() === null) {
+      <div class="grid grid-cols-5 gap-1.5 sm:grid-cols-6" role="list" aria-label="Chapters">
+        <button type="button" role="listitem" class="col-span-2 h-11 rounded-md border border-line bg-white text-sm font-medium hover:border-brand"
+          (click)="openChapter(0)" [attr.aria-label]="current.bookNepali + ' ' + introduction + ' (introduction)'">{{ introduction }}</button>
+        @for (n of chapters(); track n) {
+          <button type="button" role="listitem" class="h-11 rounded-md border border-line bg-white font-medium hover:border-brand"
+            (click)="openChapter(n)" [attr.aria-label]="'Chapter ' + n">{{ toNepaliDigits(n) }}</button>
+        }
+      </div>
+    } @else {
+      @if (loading()) {
+        <p class="text-sm text-gray-600" role="status">Loading verses…</p>
+      } @else if (error()) {
+        <div class="rounded-lg bg-red-50 p-3 text-sm text-red-800" role="alert">
+          {{ error() }}
+          <button type="button" class="ml-2 font-semibold underline" (click)="openChapter(chapter()!)">Try again</button>
+        </div>
+      } @else {
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-gray-600">{{ passages().length }} {{ chapter() === 0 ? 'paragraphs' : 'verses' }} · shift-click selects a range</span>
+          <button type="button" class="h-9 rounded-md px-2 font-medium text-brand hover:bg-brand-light" (click)="toggleAll()">
+            {{ allSelected() ? 'Clear' : 'Select all' }}
+          </button>
+        </div>
+        <ul class="flex flex-col gap-0.5" aria-label="Verses">
+          @for (p of passages(); track p.verse) {
+            @if (p.heading) {
+              <li class="px-2 pt-3 text-xs font-semibold text-live" aria-hidden="true">{{ p.heading }}</li>
+            }
+            <li>
+              <label class="flex cursor-pointer gap-2 rounded-md px-2 py-1.5 hover:bg-paper"
+                [class.bg-brand-light]="isSelected(p.verse)">
+                <input type="checkbox" class="mt-1 h-4 w-4 shrink-0 accent-brand" [checked]="isSelected(p.verse)"
+                  (click)="toggleVerse(p.verse, $event)" />
+                <span class="w-7 shrink-0 text-right text-sm font-semibold text-gray-500">{{ toNepaliDigits(p.verse) }}</span>
+                <span class="line-clamp-2 text-sm" lang="ne">{{ p.text }}</span>
+              </label>
+            </li>
+          }
+        </ul>
+        <div class="sticky bottom-0 flex gap-2 border-t border-line bg-white pt-3">
+          <button type="button" class="h-11 flex-1 rounded-lg border border-brand font-medium text-brand disabled:opacity-40"
+            [disabled]="!selectedCount()" (click)="addToService(false)">Add {{ selectedCount() }} to service</button>
+          <button type="button" class="h-11 flex-1 rounded-lg bg-brand font-medium text-white disabled:opacity-40"
+            [disabled]="!selectedCount()" (click)="addToService(true)">Show now</button>
+        </div>
+      }
+    }
+  } @else {
+    <ul class="grid grid-cols-2 gap-1.5 sm:grid-cols-3" aria-label="Books">
+      @for (b of visibleBooks(); track b.bookId) {
+        <li>
+          <button type="button" class="flex min-h-[52px] w-full flex-col items-start justify-center rounded-md border border-line bg-white px-2 py-1 text-left hover:border-brand"
+            (click)="openBook(b)">
+            <span class="font-medium leading-tight" lang="ne">{{ b.bookNepali }}</span>
+            <span class="text-xs leading-tight text-gray-500">{{ b.bookEnglish }}</span>
+          </button>
+        </li>
+      }
+    </ul>
+  }
+  <p class="sr-only" aria-live="polite">{{ announcement() }}</p>
+</div>

@@ -8,7 +8,6 @@ import { provideStoreDevtools } from '@ngrx/store-devtools';
 import { routes } from './app.routes';
 import { appReducers } from './components/store/app.state';
 import { BibleEffect } from './components/store/bible';
-import { SearchEffect } from './components/store/search';
 import { SongEffect } from './components/store/song';
 import { errorInterceptor } from './interceptors';
 
@@ -23,7 +22,6 @@ export const appConfig: ApplicationConfig = {
     provideStore(appReducers),
     provideEffects([
       SongEffect,
-      SearchEffect,
       BibleEffect
     ]),
     provideStoreDevtools({

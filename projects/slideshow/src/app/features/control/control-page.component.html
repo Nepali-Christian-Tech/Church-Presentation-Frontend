@@ -1,0 +1,44 @@
+<div class="flex min-h-screen flex-col bg-paper xl:h-screen">
+  <header class="flex flex-wrap items-center gap-3 border-b border-line bg-white px-4 py-2.5">
+    <div class="flex items-center gap-2">
+      <img src="christian-cross.png" alt="" class="h-7 w-7" />
+      <h1 class="text-lg font-semibold">Church Presentation</h1>
+    </div>
+
+    <div class="ml-auto flex flex-wrap items-center gap-2">
+      <span role="status" [title]="'Socket server: ' + socket.url"
+        class="flex h-9 items-center gap-2 rounded-full px-3 text-sm font-medium"
+        [class]="status().tone === 'ok' ? 'bg-green-50 text-green-800' : status().tone === 'idle' ? 'bg-gray-100 text-gray-700' : 'bg-red-50 text-red-800'">
+        <span class="h-2.5 w-2.5 rounded-full" aria-hidden="true"
+          [class]="status().tone === 'ok' ? 'bg-green-600' : status().tone === 'idle' ? 'bg-gray-400' : 'bg-red-500'"></span>
+        {{ status().text }}
+      </span>
+
+      @if (socket.pinRejected()) {
+        <form class="flex items-center gap-1" (ngSubmit)="submitPin()">
+          <label for="room-pin" class="sr-only">Room PIN</label>
+          <input id="room-pin" name="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="Room PIN"
+            class="h-9 w-28 rounded-md border border-line px-2" [(ngModel)]="pin" />
+          <button type="submit" class="h-9 rounded-md bg-brand px-3 text-sm font-medium text-white">Connect</button>
+        </form>
+      }
+
+      <a href="/projector" target="_blank" rel="noopener"
+        class="flex h-9 items-center gap-1 rounded-md border border-line px-3 text-sm font-medium text-brand hover:border-brand">
+        <mat-icon class="!h-5 !w-5 !text-xl" aria-hidden="true">open_in_new</mat-icon> Open projector
+      </a>
+    </div>
+  </header>
+
+  <main class="grid min-h-0 flex-1 grid-cols-1 gap-4 p-4 md:grid-cols-[minmax(240px,300px)_minmax(0,1fr)] xl:grid-cols-[minmax(240px,300px)_minmax(0,1fr)_minmax(320px,380px)]">
+    <div class="min-h-0 overflow-y-auto rounded-xl bg-white p-4 shadow-sm">
+      <app-service-order-panel />
+    </div>
+    <div class="min-h-0 overflow-y-auto rounded-xl bg-white p-4 shadow-sm">
+      <app-live-panel />
+    </div>
+    <div class="min-h-0 overflow-y-auto rounded-xl bg-white p-4 shadow-sm md:col-span-2 xl:col-span-1">
+      <app-library-panel />
+    </div>
+  </main>
+</div>
