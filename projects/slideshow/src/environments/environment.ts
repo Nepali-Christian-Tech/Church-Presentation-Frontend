@@ -1,6 +1,10 @@
 export const environment = {
     production: false,
     apiURL: 'https://api.nepalichristian.net/api',
-    websocketWebURL: 'http://192.168.101.3:3000',
+    /**
+     * Socket server URL. Leave empty to use the host that served the app
+     * (window.location.hostname) on websocketPort, which works on any LAN.
+     */
+    websocketUrl: '',
+    websocketPort: 3000,
 };
-

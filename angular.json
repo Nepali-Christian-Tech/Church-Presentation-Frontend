@@ -136,7 +136,13 @@
                   "maximumError": "4kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "fileReplacements": [
+                {
+                  "replace": "projects/slideshow/src/environments/environment.ts",
+                  "with": "projects/slideshow/src/environments/environment.prod.ts"
+                }
+              ]
             },
             "development": {
               "optimization": false,

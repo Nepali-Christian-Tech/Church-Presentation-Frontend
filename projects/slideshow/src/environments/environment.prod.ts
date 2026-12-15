@@ -1,5 +1,7 @@
 export const environment = {
     production: true,
     apiURL: 'https://api.nepalichristian.net/api',
-    websocketWebURL: 'http://0.0.0.0:3000',
+    /** Empty: derive from window.location.hostname + websocketPort at runtime. */
+    websocketUrl: '',
+    websocketPort: 3000,
 };

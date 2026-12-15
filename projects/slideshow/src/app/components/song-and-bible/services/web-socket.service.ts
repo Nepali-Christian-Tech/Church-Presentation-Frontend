@@ -10,7 +10,7 @@ export class WebSocketService {
     private socket!: Socket;
 
     constructor() {
-        this.socket = io(environment.websocketWebURL);
+        this.socket = io(`http://${window.location.hostname}:${environment.websocketPort}`);
     }
 
     emit(event: string, data: any): void {
