@@ -28,7 +28,7 @@ describe('control keyboard shortcuts', () => {
     it('still works when a checkbox or button has focus', () => {
         const checkbox = document.createElement('input');
         checkbox.type = 'checkbox';
-        expect(isTypingTarget(checkbox)).toBeFalse();
+        expect(isTypingTarget(checkbox)).toBe(false);
         expect(key('ArrowRight', document.createElement('button'))).toEqual({ type: 'next' });
     });
 });

@@ -143,7 +143,7 @@ match your network, and consider setting `ROOM_PIN`.
 ## Tests
 
 ```bash
-npm run test:ci                # Angular unit tests in headless Chrome (set CHROME_BIN if needed)
+npm run test:ci                # Angular unit tests (Vitest + jsdom)
 cd websocket && npm test       # node --test: payload validation, subnet checks, socket relay
 ```
 

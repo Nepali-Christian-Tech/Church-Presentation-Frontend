@@ -25,23 +25,23 @@ yeshu-ko laagi`;
 
 describe('isDevanagari', () => {
     it('detects Devanagari characters', () => {
-        expect(isDevanagari('मसीह')).toBeTrue();
-        expect(isDevanagari('masih मसीह')).toBeTrue();
-        expect(isDevanagari('masih-masih-ko laagi')).toBeFalse();
-        expect(isDevanagari('')).toBeFalse();
+        expect(isDevanagari('मसीह')).toBe(true);
+        expect(isDevanagari('masih मसीह')).toBe(true);
+        expect(isDevanagari('masih-masih-ko laagi')).toBe(false);
+        expect(isDevanagari('')).toBe(false);
     });
 });
 
 describe('isSectionHeader', () => {
     it('recognises common headers', () => {
         for (const header of ['Verse 1:', 'Chorus:', 'Chorus 2:', 'Pre-Chorus:', 'Ending:', 'Soft echo:', 'Verse:', 'Verse 10:']) {
-            expect(isSectionHeader(header)).withContext(header).toBeTrue();
+            expect(isSectionHeader(header), header).toBe(true);
         }
     });
     it('does not treat lyric lines as headers', () => {
-        expect(isSectionHeader('masih-masih-ko laagi')).toBeFalse();
-        expect(isSectionHeader('yeshu-le bhannu-bhayo:')).toBeFalse();
-        expect(isSectionHeader('भजन:')).toBeFalse();
+        expect(isSectionHeader('masih-masih-ko laagi')).toBe(false);
+        expect(isSectionHeader('yeshu-le bhannu-bhayo:')).toBe(false);
+        expect(isSectionHeader('भजन:')).toBe(false);
     });
 });
 
@@ -69,7 +69,7 @@ describe('lyricsToSlides', () => {
         expect(slides.map((s) => s.label)).toEqual(['Verse 1', 'Verse 1 cont.', 'Chorus', 'Verse 2']);
         expect(slides[0].lines).toEqual(['मसीह-मसीहको लागि', 'विश्‍वासीले लडाइँ गर्नुछ']);
         expect(slides[0].romanLines).toEqual(['masih-masih-ko laagi', 'vishwaasi-le laDaaiň garnu-cha']);
-        expect(slides.every((s) => !s.lines.concat(s.romanLines).some((l) => l.endsWith(':')))).toBeTrue();
+        expect(slides.every((s) => !s.lines.concat(s.romanLines).some((l) => l.endsWith(':')))).toBe(true);
     });
 
     it('does not stack "cont." suffixes', () => {

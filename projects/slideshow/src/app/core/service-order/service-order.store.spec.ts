@@ -30,7 +30,7 @@ describe('ServiceOrderStore', () => {
         expect(restored.items().map((i) => i.id)).toEqual(['a', 'b']);
         expect(restored.liveIndex()).toBe(1);
         expect(restored.slideIndex()).toBe(1);
-        expect(restored.showRoman()).toBeFalse();
+        expect(restored.showRoman()).toBe(false);
     });
 
     it('ignores corrupt storage', () => {
@@ -44,8 +44,8 @@ describe('ServiceOrderStore', () => {
         store.toggleBlank();
         expect(store.payload().kind).toBe('blank');
         store.next();
-        expect(store.blank()).toBeFalse();
-        expect(store.payload()).toEqual(jasmine.objectContaining({ kind: 'song', label: 'Verse 2', index: 1, total: 2 }));
+        expect(store.blank()).toBe(false);
+        expect(store.payload()).toEqual(expect.objectContaining({ kind: 'song', label: 'Verse 2', index: 1, total: 2 }));
     });
 
     it('show now puts the new item live right after the current one', () => {

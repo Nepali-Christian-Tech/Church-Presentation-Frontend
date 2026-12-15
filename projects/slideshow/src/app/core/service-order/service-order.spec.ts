@@ -1,21 +1,4 @@
-import {
-    addItem,
-    EMPTY_SERVICE,
-    goLive,
-    insertAfterLive,
-    isAtEnd,
-    jumpToSlide,
-    liveSlide,
-    moveItem,
-    nextItem,
-    nextSlide,
-    previousSlide,
-    removeItem,
-    restoreState,
-    ServiceOrderState,
-    toSlidePayload,
-    upNext,
-} from './service-order';
+import { addItem, EMPTY_SERVICE, goLive, insertAfterLive, isAtEnd, jumpToSlide, liveSlide, moveItem, nextItem, nextSlide, previousSlide, removeItem, restoreState, ServiceOrderState, toSlidePayload, upNext, } from './service-order';
 import { ServiceItem } from '../slides/slide.model';
 
 function item(id: string, slides = 2, kind: 'song' | 'verse' = 'song'): ServiceItem {
@@ -117,7 +100,7 @@ describe('service order', () => {
         });
         it('next slide stops at the very end', () => {
             const end = jumpToSlide(goLive(service(item('a'), item('b')), 1), 1);
-            expect(isAtEnd(end)).toBeTrue();
+            expect(isAtEnd(end)).toBe(true);
             expect(nextSlide(end)).toBe(end);
         });
         it('previous slide goes back across items to the last slide', () => {
