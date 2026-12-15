@@ -9,15 +9,14 @@ import { NotificationComponent } from './components';
 import { NotificationService } from './services';
 
 @Component({
-  selector: 'app-root',
-  standalone: true,
-  imports: [
-    RouterOutlet,
-    CommonModule,
-    SpinnerComponent,
-    NotificationComponent
-  ],
-  template: `
+    selector: 'app-root',
+    imports: [
+        RouterOutlet,
+        CommonModule,
+        SpinnerComponent,
+        NotificationComponent
+    ],
+    template: `
   <lib-spinner [loaderStatus$]= '$loaderStatus' />
   <router-outlet />
   <slideshow-notification 
@@ -25,7 +24,7 @@ import { NotificationService } from './services';
       [message]="message" 
       [isError]="isError"
       (close)="showNotification = false" />
-  `,
+  `
 })
 export class AppComponent implements OnInit, OnDestroy {
   private store = inject(Store);

@@ -5,10 +5,9 @@ import { SlideStageComponent } from '../shared/slide-stage.component';
 
 @Component({
     selector: 'app-live-panel',
-    standalone: true,
     imports: [SlideStageComponent, MatIconModule],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    templateUrl: './live-panel.component.html',
+    templateUrl: './live-panel.component.html'
 })
 export class LivePanelComponent {
     readonly order = inject(ServiceOrderStore);

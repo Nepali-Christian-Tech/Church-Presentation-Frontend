@@ -6,7 +6,6 @@ type LibraryTab = 'bhajan' | 'bible';
 
 @Component({
     selector: 'app-library-panel',
-    standalone: true,
     imports: [SongLibraryComponent, BibleLibraryComponent],
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
@@ -28,7 +27,7 @@ type LibraryTab = 'bhajan' | 'bible';
         @if (bibleOpened()) { <app-bible-library /> }
       </div>
     </section>
-  `,
+  `
 })
 export class LibraryPanelComponent {
     readonly tabs: { id: LibraryTab; label: string }[] = [

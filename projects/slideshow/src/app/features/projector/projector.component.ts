@@ -10,7 +10,6 @@ const IDLE_MS = 2500;
 /** Full-screen audience display. Shows whatever the control screen sends. */
 @Component({
     selector: 'app-projector',
-    standalone: true,
     imports: [SlideStageComponent, MatIconModule],
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
@@ -29,7 +28,7 @@ const IDLE_MS = 2500;
         </div>
       }
     </main>
-  `,
+  `
 })
 export class ProjectorComponent implements OnInit {
     readonly socket = inject(LiveSocketService);

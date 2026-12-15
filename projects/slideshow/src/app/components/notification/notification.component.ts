@@ -2,10 +2,9 @@ import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
-  selector: 'slideshow-notification',
-  standalone: true,
-  imports: [CommonModule],
-  template: `
+    selector: 'slideshow-notification',
+    imports: [CommonModule],
+    template: `
     @if (showNotification && message) {
       <div *ngIf="" [ngClass]="{'bg-red-500': isError, 'bg-green-500': !isError}"
           class="rounded-lg shadow-lg max-w-md w-full absolute bottom-5 left-1/2 transform -translate-x-1/2 p-3 flex items-center justify-between text-white z-50">

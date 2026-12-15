@@ -6,7 +6,6 @@ import { ServiceItem } from '../../core/slides/slide.model';
 
 @Component({
     selector: 'app-service-order-panel',
-    standalone: true,
     imports: [CdkDropList, CdkDrag, CdkDragHandle, MatIconModule],
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
@@ -59,7 +58,7 @@ import { ServiceItem } from '../../core/slides/slide.model';
       </ol>
       <p class="sr-only" aria-live="polite">{{ announcement() }}</p>
     </section>
-  `,
+  `
 })
 export class ServiceOrderPanelComponent {
     readonly order = inject(ServiceOrderStore);

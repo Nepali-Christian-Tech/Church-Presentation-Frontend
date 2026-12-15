@@ -10,7 +10,6 @@ import { loadSongs, selectAllSongList, selectSongStatus } from '../../../compone
 
 @Component({
     selector: 'app-song-library',
-    standalone: true,
     imports: [MatIconModule],
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
@@ -59,7 +58,7 @@ import { loadSongs, selectAllSongList, selectSongStatus } from '../../../compone
       </ul>
     }
     <p class="sr-only" aria-live="polite">{{ announcement() }}</p>
-  `,
+  `
 })
 export class SongLibraryComponent implements OnInit {
     private readonly store = inject(Store);
