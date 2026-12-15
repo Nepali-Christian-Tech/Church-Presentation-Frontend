@@ -1,36 +1,19 @@
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
+    { path: '', redirectTo: 'control', pathMatch: 'full' },
     {
-        path: '',
-        loadComponent: () => import('./components/index').then(m => m.HomeComponent)
+        path: 'control',
+        title: 'Control · Church Presentation',
+        loadComponent: () => import('./features/control/control-page.component').then(m => m.ControlPageComponent),
     },
     {
-        path: 'bible-bhajan',
-        loadComponent: () => import('../app/components/song-and-bible').then(m => m.SongBibleComponent),
-        children: [
-            {
-                path: '',
-                redirectTo: 'bhajan',
-                pathMatch: 'full'
-            },
-            {
-                path: 'bhajan',
-                loadComponent: () => import('../app/components/song-and-bible').then(m => m.SongsComponent)
-            },
-            {
-                path: 'bible',
-                loadComponent: () => import('../app/components/song-and-bible').then(m => m.BibleComponent)
-            },
-        ]
+        path: 'projector',
+        title: 'Projector · Church Presentation',
+        loadComponent: () => import('./features/projector/projector.component').then(m => m.ProjectorComponent),
     },
-    {
-        path: 'bhajan-slide-show',
-        loadComponent: () => import('./components/song-and-bible').then(m => m.ShowContentComponent)
-    },
-    {
-        path: 'presentation',
-        loadComponent: () => import('./components/index').then(m => m.PresentationComponent)
-    },
-    { path: '**', redirectTo: '', pathMatch: 'full' }
+    // Old routes.
+    { path: 'bible-bhajan', redirectTo: 'control', pathMatch: 'prefix' },
+    { path: 'bhajan-slide-show', redirectTo: 'projector', pathMatch: 'full' },
+    { path: '**', redirectTo: 'control' },
 ];

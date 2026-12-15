@@ -1,0 +1,79 @@
+<section class="flex flex-col gap-4" aria-labelledby="live-heading">
+  @if (order.liveItem(); as item) {
+    <div class="flex flex-wrap items-end justify-between gap-2">
+      <div class="min-w-0">
+        <p class="text-xs font-semibold uppercase tracking-wide text-live">{{ item.kind === 'song' ? 'Song' : 'Bible reading' }}</p>
+        <h2 id="live-heading" class="truncate text-2xl font-semibold first-letter:uppercase" [attr.lang]="item.kind === 'verse' ? 'ne' : null">{{ item.title }}</h2>
+      </div>
+      <p class="shrink-0 text-sm text-gray-600" aria-live="polite">Slide {{ order.slideIndex() + 1 }} of {{ item.slides.length }}</p>
+    </div>
+  } @else {
+    <h2 id="live-heading" class="text-2xl font-semibold">Nothing live yet</h2>
+  }
+
+  <figure class="m-0">
+    <figcaption class="mb-1.5 flex items-center gap-2 text-sm font-medium text-gray-700">
+      <span class="inline-block h-2 w-2 rounded-full" [class]="order.blank() ? 'bg-gray-400' : 'bg-live'" aria-hidden="true"></span>
+      On screen now{{ order.blank() ? ' · blank' : '' }}
+    </figcaption>
+    <div class="aspect-video w-full overflow-hidden rounded-xl outline outline-[3px] outline-offset-2 outline-live">
+      <app-slide-stage [slide]="order.payload()" />
+    </div>
+  </figure>
+
+  <div class="flex flex-wrap gap-2" role="toolbar" aria-label="Slide controls">
+    <button type="button" class="flex h-12 items-center gap-1 rounded-lg border border-line bg-white px-4 font-medium hover:border-brand disabled:opacity-40"
+      (click)="order.previous()" [disabled]="!order.liveItem() || (order.liveIndex() === 0 && order.slideIndex() === 0)" aria-keyshortcuts="ArrowLeft">
+      <mat-icon aria-hidden="true">chevron_left</mat-icon> Previous
+    </button>
+    <button type="button" class="flex h-12 min-w-[150px] flex-1 items-center justify-center gap-1 rounded-lg bg-brand px-5 font-semibold text-white hover:bg-brand-dark disabled:opacity-40"
+      (click)="order.next()" [disabled]="order.isAtEnd()" aria-keyshortcuts="ArrowRight">
+      Next slide <mat-icon aria-hidden="true">chevron_right</mat-icon>
+    </button>
+    <button type="button" class="flex h-12 items-center gap-1 rounded-lg border px-4 font-medium"
+      [class]="order.blank() ? 'border-ink bg-ink text-white' : 'border-line bg-white hover:border-brand'"
+      (click)="order.toggleBlank()" [attr.aria-pressed]="order.blank()" aria-keyshortcuts="B">
+      <mat-icon aria-hidden="true">{{ order.blank() ? 'visibility' : 'visibility_off' }}</mat-icon> Blank screen
+    </button>
+    <button type="button" class="flex h-12 items-center gap-1 rounded-lg border border-line bg-white px-4 font-medium hover:border-brand"
+      (click)="order.toggleRoman()" [attr.aria-pressed]="order.showRoman()">
+      {{ order.showRoman() ? 'Hide romanized' : 'Show romanized' }}
+    </button>
+  </div>
+
+  <p class="min-h-[1.5rem] text-sm text-gray-700">
+    @if (order.upNext(); as next) {
+      <span class="font-semibold">Next:</span>
+      @if (next.type === 'slide') {
+        {{ next.label }}@if (next.firstLine) { — <span lang="ne">{{ next.firstLine }}</span> }
+      } @else {
+        <span class="first-letter:uppercase">{{ next.title }}</span> (next item)
+      }
+    } @else if (order.liveItem()) {
+      <span class="text-gray-500">End of the service order.</span>
+    }
+  </p>
+
+  @if (order.liveItem(); as item) {
+    <ul class="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Slides">
+      @for (slide of item.slides; track $index; let i = $index) {
+        <li>
+          <button type="button" class="flex h-full w-full flex-col items-start gap-0.5 rounded-lg border-2 p-2 text-left hover:border-brand"
+            [class]="i === order.slideIndex() ? 'border-live bg-live-bg' : 'border-line bg-white'"
+            [attr.aria-current]="i === order.slideIndex() ? 'true' : null"
+            [attr.aria-label]="'Go to slide ' + (i + 1) + ': ' + slide.label"
+            (click)="order.jumpToSlide(i)">
+            <span class="flex w-full items-center justify-between text-xs font-semibold text-gray-500">
+              <span class="truncate">{{ slide.label }}</span><span>{{ i + 1 }}</span>
+            </span>
+            <span class="line-clamp-2 text-sm" lang="ne">{{ slide.lines.length ? slide.lines[0] : slide.romanLines[0] }}</span>
+          </button>
+        </li>
+      }
+    </ul>
+  }
+
+  <p class="text-xs text-gray-500">
+    Keys: ← → previous/next · B blank · 1–9 jump to slide · PageDown next item
+  </p>
+</section>

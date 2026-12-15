@@ -1,4 +1,4 @@
-import { Bible } from '../../components/song-and-bible/models';
+import { Bible } from '../api';
 import {
     chapterToPassages,
     chunkText,

@@ -1,27 +1,30 @@
 import { createEntityAdapter, EntityState } from "@ngrx/entity";
 import { createReducer, on } from "@ngrx/store";
-import { BibleInfo } from "../../../song-and-bible/models";
+import { BibleInfo } from "../../../../core/api";
 import * as DataActions from '../actions/bible.action';
+import { LoadStatus } from "../../song/reducers/song.reducer";
 
 export interface BibleState extends EntityState<BibleInfo> {
-    currentBook: BibleInfo | null
+    status: LoadStatus;
+    error: string | null;
 }
 
 export const adaptor = createEntityAdapter<BibleInfo>({
-    selectId: (entity) => entity.bookId
+    selectId: (entity) => entity.bookId,
+    sortComparer: (a, b) => a.bookId - b.bookId,
 });
 
 export const initialState: BibleState = adaptor.getInitialState({
-    currentBook: null
+    status: 'idle' as LoadStatus,
+    error: null,
 });
-
 
 export const bibleReducer = createReducer(
     initialState,
-    on(DataActions.loadBibleInfoSuccess, (state, { bibleInfo }) => adaptor.setAll(bibleInfo, state)),
-    on(DataActions.setCurrentBibleBook, (state, { currentBook }) => ({ ...state, currentBook })),
-    on(DataActions.clearBible, state => adaptor.removeAll({ ...state, currentBook: null }))
-)
+    on(DataActions.loadBibleInfo, (state) => ({ ...state, status: 'loading' as const, error: null })),
+    on(DataActions.loadBibleInfoSuccess, (state, { bibleInfo }) => adaptor.setAll(bibleInfo, { ...state, status: 'loaded' as const })),
+    on(DataActions.loadBibleInfoFailure, (state, { error }) => ({ ...state, status: 'error' as const, error })),
+);
 
 export const {
     selectAll: selectAllBible,
