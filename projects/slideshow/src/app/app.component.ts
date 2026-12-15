@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Store } from '@ngrx/store';
@@ -12,7 +11,6 @@ import { NotificationService } from './services';
     selector: 'app-root',
     imports: [
         RouterOutlet,
-        CommonModule,
         SpinnerComponent,
         NotificationComponent
     ],
