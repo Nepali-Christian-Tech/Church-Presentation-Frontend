@@ -1,14 +1,5 @@
 import { Bible } from '../api';
-import {
-    chapterToPassages,
-    chunkText,
-    formatVerseRanges,
-    passagesToSlides,
-    passageTitle,
-    stripHtml,
-    toNepaliDigits,
-    verseReference,
-} from './bible';
+import { chapterToPassages, chunkText, formatVerseRanges, passagesToSlides, passageTitle, stripHtml, toNepaliDigits, verseReference, } from './bible';
 
 const JOHN = { bookNepali: 'यूहन्ना', bookEnglish: 'John' };
 
@@ -76,7 +67,7 @@ describe('chapterToPassages', () => {
         const long = 'यो वाक्य हो। '.repeat(60);
         const passages = chapterToPassages([row(0, 0, long, 1)], 0);
         expect(passages.length).toBeGreaterThan(1);
-        expect(passages.every((p) => p.text.length <= 320)).toBeTrue();
+        expect(passages.every((p) => p.text.length <= 320)).toBe(true);
         expect(passages.map((p) => p.verse)).toEqual(passages.map((_, i) => i + 1));
     });
 });
@@ -94,12 +85,12 @@ describe('verse slides', () => {
     it('creates one slide per verse with Nepali and English references', () => {
         const slides = passagesToSlides([{ verse: 16, text: 'किनभने परमेश्वरले संसारलाई यस्तो प्रेम गर्नुभयो' }], JOHN, 3);
         expect(slides).toEqual([{
-            label: 'यूहन्ना ३:१६',
-            lines: ['किनभने परमेश्वरले संसारलाई यस्तो प्रेम गर्नुभयो'],
-            romanLines: [],
-            reference: 'यूहन्ना ३:१६',
-            referenceEn: 'John 3:16',
-        }]);
+                label: 'यूहन्ना ३:१६',
+                lines: ['किनभने परमेश्वरले संसारलाई यस्तो प्रेम गर्नुभयो'],
+                romanLines: [],
+                reference: 'यूहन्ना ३:१६',
+                referenceEn: 'John 3:16',
+            }]);
     });
 
     it('labels introduction slides', () => {

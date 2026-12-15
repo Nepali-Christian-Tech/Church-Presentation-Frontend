@@ -16,7 +16,7 @@
       <span class="inline-block h-2 w-2 rounded-full" [class]="order.blank() ? 'bg-gray-400' : 'bg-live'" aria-hidden="true"></span>
       On screen now{{ order.blank() ? ' · blank' : '' }}
     </figcaption>
-    <div class="aspect-video w-full overflow-hidden rounded-xl outline outline-[3px] outline-offset-2 outline-live">
+    <div class="aspect-video w-full overflow-hidden rounded-xl outline-solid outline-[3px] outline-offset-2 outline-live">
       <app-slide-stage [slide]="order.payload()" />
     </div>
   </figure>
@@ -41,7 +41,7 @@
     </button>
   </div>
 
-  <p class="min-h-[1.5rem] text-sm text-gray-700">
+  <p class="min-h-6 text-sm text-gray-700">
     @if (order.upNext(); as next) {
       <span class="font-semibold">Next:</span>
       @if (next.type === 'slide') {

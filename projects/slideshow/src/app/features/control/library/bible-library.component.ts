@@ -10,10 +10,9 @@ import { loadBibleInfo, selectAllBibleInfo, selectBibleStatus } from '../../../c
 
 @Component({
     selector: 'app-bible-library',
-    standalone: true,
     imports: [MatIconModule],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    templateUrl: './bible-library.component.html',
+    templateUrl: './bible-library.component.html'
 })
 export class BibleLibraryComponent implements OnInit {
     private readonly store = inject(Store);

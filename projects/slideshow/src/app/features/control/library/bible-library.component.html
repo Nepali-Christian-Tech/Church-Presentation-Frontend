@@ -1,10 +1,10 @@
 <div class="flex flex-col gap-3">
   <div class="grid grid-cols-2 gap-1 rounded-lg bg-paper p-1" role="group" aria-label="Testament">
     <button type="button" class="h-11 rounded-md text-sm font-medium"
-      [class]="testament() === 'old' ? 'bg-white text-brand shadow-sm' : 'text-gray-700'"
+      [class]="testament() === 'old' ? 'bg-white text-brand shadow-xs' : 'text-gray-700'"
       [attr.aria-pressed]="testament() === 'old'" (click)="setTestament('old')">पुरानो करार · Old</button>
     <button type="button" class="h-11 rounded-md text-sm font-medium"
-      [class]="testament() === 'new' ? 'bg-white text-brand shadow-sm' : 'text-gray-700'"
+      [class]="testament() === 'new' ? 'bg-white text-brand shadow-xs' : 'text-gray-700'"
       [attr.aria-pressed]="testament() === 'new'" (click)="setTestament('new')">नयाँ करार · New</button>
   </div>
 
@@ -20,7 +20,7 @@
   @if (book(); as current) {
     <nav class="flex flex-wrap items-center gap-1 text-sm" aria-label="Bible location">
       <button type="button" class="flex h-9 items-center gap-1 rounded-md px-2 text-brand hover:bg-brand-light" (click)="backToBooks()">
-        <mat-icon class="!h-5 !w-5 !text-xl" aria-hidden="true">arrow_back</mat-icon> Books
+        <mat-icon class="h-5! w-5! text-xl!" aria-hidden="true">arrow_back</mat-icon> Books
       </button>
       <span aria-hidden="true" class="text-gray-400">/</span>
       @if (chapter() !== null) {

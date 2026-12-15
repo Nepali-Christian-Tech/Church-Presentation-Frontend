@@ -11,10 +11,9 @@ import { ServiceOrderPanelComponent } from './service-order-panel.component';
 /** Operator screen: service order, live slide controls and library. */
 @Component({
     selector: 'app-control-page',
-    standalone: true,
     imports: [ServiceOrderPanelComponent, LivePanelComponent, LibraryPanelComponent, MatIconModule, FormsModule],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    templateUrl: './control-page.component.html',
+    templateUrl: './control-page.component.html'
 })
 export class ControlPageComponent implements OnInit {
     readonly order = inject(ServiceOrderStore);

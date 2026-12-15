@@ -1,0 +1,97 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-primary-50: #eff9ff;
+  --color-primary-100: #def2ff;
+  --color-primary-200: #b6e7ff;
+  --color-primary-300: #76d6ff;
+  --color-primary-400: #2ec2ff;
+  --color-primary-500: #02aaf5;
+  --color-primary-600: #0088d2;
+  --color-primary-700: #006caa;
+  --color-primary-800: #005c8c;
+  --color-primary-900: #074b73;
+  --color-primary-950: #032033;
+
+  --color-secondary-50: #fff8eb;
+  --color-secondary-100: #fdeac8;
+  --color-secondary-200: #fbd38c;
+  --color-secondary-300: #f9b650;
+  --color-secondary-400: #f79920;
+  --color-secondary-500: #f1790f;
+  --color-secondary-600: #d5570a;
+  --color-secondary-700: #b1390c;
+  --color-secondary-800: #902d10;
+  --color-secondary-900: #762611;
+  --color-secondary-950: #441004;
+
+  --color-coffee-50: #f9f7f7;
+  --color-coffee-100: #f2eeee;
+  --color-coffee-200: #e8e0e0;
+  --color-coffee-300: #ddd2d2;
+  --color-coffee-400: #bfaaaa;
+  --color-coffee-500: #a68d8d;
+  --color-coffee-600: #8f7373;
+  --color-coffee-700: #765f5f;
+  --color-coffee-800: #635151;
+  --color-coffee-900: #554747;
+  --color-coffee-950: #2c2323;
+
+  --color-border-light: #ddd2d2;
+
+  --color-status-success: green;
+  --color-status-failure: red;
+  --color-status-warning: yellow;
+
+  --color-smoky: #efefee;
+  --color-ink: #101218;
+
+  --color-brand: #2f3c8f;
+  --color-brand-dark: #232e70;
+  --color-brand-light: #e8eaf6;
+
+  --color-live: #d18a1e;
+  --color-live-bg: #fbf3e6;
+
+  --color-gold: #e0a43a;
+  --color-muted: #a9acb8;
+  --color-paper: #f4f2ee;
+  --color-line: #e2ded6;
+
+  --font-sans:
+    Mukta, 'Noto Sans Devanagari', 'Helvetica Neue', Arial, sans-serif;
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+/*
+  Keep two more Tailwind CSS v3 preflight defaults that v4 changed: buttons use the pointer cursor and
+  placeholders use gray-400 instead of 50% of the current text color.
+*/
+@layer base {
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+}

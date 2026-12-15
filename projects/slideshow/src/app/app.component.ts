@@ -1,5 +1,4 @@
-import { CommonModule } from '@angular/common';
-import { Component, inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { Subject, takeUntil } from 'rxjs';
@@ -9,15 +8,14 @@ import { NotificationComponent } from './components';
 import { NotificationService } from './services';
 
 @Component({
-  selector: 'app-root',
-  standalone: true,
-  imports: [
-    RouterOutlet,
-    CommonModule,
-    SpinnerComponent,
-    NotificationComponent
-  ],
-  template: `
+    selector: 'app-root',
+    imports: [
+        RouterOutlet,
+        SpinnerComponent,
+        NotificationComponent
+    ],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    template: `
   <lib-spinner [loaderStatus$]= '$loaderStatus' />
   <router-outlet />
   <slideshow-notification 
@@ -25,7 +23,7 @@ import { NotificationService } from './services';
       [message]="message" 
       [isError]="isError"
       (close)="showNotification = false" />
-  `,
+  `
 })
 export class AppComponent implements OnInit, OnDestroy {
   private store = inject(Store);
