@@ -1,22 +1,51 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global styles. Fonts (Mukta, Material Icons) are bundled from node_modules so the app works offline. */
 html,
 body {
-    // height: 100vh;
-    max-height: 100vh !important;
+    height: 100%;
 }
 
 body {
     margin: 0;
-    font-family: Roboto, "Helvetica Neue", sans-serif;
-    background: whitesmoke;
+    font-family: Mukta, "Noto Sans Devanagari", "Helvetica Neue", Arial, sans-serif;
+    background: #f4f2ee;
+    color: #1d1f27;
 }
 
-.wrapped-text {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+.mat-typography,
+.mat-typography h1,
+.mat-typography h2,
+.mat-typography h3,
+.mat-typography p {
+    font-family: inherit;
+    margin: 0;
 }
 
-a {
-    cursor: pointer;
+button {
+    font-family: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid #2F3C8F;
+    outline-offset: 2px;
+}
+
+.cdk-drag-preview {
+    box-shadow: 0 8px 24px rgba(16, 18, 24, 0.25);
+    border-radius: 8px;
+}
+
+.cdk-drag-placeholder {
+    opacity: 0.35;
+}
+
+.cdk-drag-animating,
+.cdk-drop-list-dragging .cdk-drag:not(.cdk-drag-placeholder) {
+    transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cdk-drag-animating,
+    .cdk-drop-list-dragging .cdk-drag:not(.cdk-drag-placeholder) {
+        transition: none;
+    }
 }
