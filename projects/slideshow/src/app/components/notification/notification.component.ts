@@ -1,9 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
     selector: 'slideshow-notification',
     imports: [CommonModule],
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
     @if (showNotification && message) {
       <div [ngClass]="{'bg-red-500': isError, 'bg-green-500': !isError}"

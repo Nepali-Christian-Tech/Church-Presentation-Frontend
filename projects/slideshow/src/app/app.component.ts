@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { Subject, takeUntil } from 'rxjs';
@@ -14,6 +14,7 @@ import { NotificationService } from './services';
         SpinnerComponent,
         NotificationComponent
     ],
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
   <lib-spinner [loaderStatus$]= '$loaderStatus' />
   <router-outlet />
